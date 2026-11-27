@@ -181,7 +181,7 @@ body {
   background: #173A27; color: #F3EBDD;
 }
 .other.to-cafe { background: #3A2419; color: #F7EEE3; }
-.other .o-roma { font-family: var(--font-display); font-style: italic; font-size: 44px; line-height: .9; }
+.other .o-logo { width: 68px; height: 68px; border-radius: 50%; flex: none; box-shadow: 0 0 0 3px rgba(255,255,255,.12); }
 .other .o-txt { flex: 1; min-width: 0; }
 .other .o-txt span { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; opacity: .85; }
 .other .o-txt b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 1.15; margin-top: 2px; }
@@ -290,7 +290,7 @@ footer { text-align: center; font-size: 12px; color: var(--muted); padding-top: 
     </section>
 
     <a class="other" id="other" href="#">
-      <span class="o-roma" aria-hidden="true">Roma</span>
+      <img class="o-logo" id="otherLogo" src="logo-horto.png" alt="" width="68" height="68">
       <span class="o-txt"><span id="otherLabel"></span><b id="otherText"></b></span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
     </a>
@@ -430,15 +430,15 @@ function apply(view) {
 
   const other = document.getElementById('other');
   if (PAGE === 'siqueira') {
-    other.href = 'index.html#cafe'; other.className = 'other to-cafe';
+    other.href = 'index.html#cafe'; other.className = 'other to-cafe'; document.getElementById('otherLogo').src = VIEWS.cafe.logo;
     document.getElementById('otherLabel').textContent = 'Café · Loja Centro';
     document.getElementById('otherText').textContent = 'Um café no meio do jardim.';
   } else if (view === 'cafe') {
-    other.href = '#horto'; other.className = 'other';
+    other.href = '#horto'; other.className = 'other'; document.getElementById('otherLogo').src = VIEWS.horto.logo;
     document.getElementById('otherLabel').textContent = 'Garden Center';
     document.getElementById('otherText').textContent = 'Que tal levar o verde com você?';
   } else {
-    other.href = '#cafe'; other.className = 'other to-cafe';
+    other.href = '#cafe'; other.className = 'other to-cafe'; document.getElementById('otherLogo').src = VIEWS.cafe.logo;
     document.getElementById('otherLabel').textContent = 'Café';
     document.getElementById('otherText').textContent = 'Um café no meio do jardim.';
   }
